@@ -43,11 +43,11 @@ export default function GullataPrivacyPageEn() {
         <h2>Legal basis</h2>
         <p>We process leaderboard data to provide that feature to you, personalised ad data based on your consent where it is required, and data used to prevent abuse based on legitimate interests.</p>
         <h2>Your rights and deletion</h2>
-        <p>Under the GDPR and the Turkish data protection law (KVKK), you can ask to access, correct or delete your data, or object to its use. Your leaderboard entry is kept until you ask us to delete it or the leaderboard is reset; deleting the game does not remove it. To delete it, write to <a href="mailto:info@kertmen.com.tr">info@kertmen.com.tr</a> with your leaderboard name and score. We reply within 30 days. You can also complain to the data protection authority in your country.</p>
+        <p>Under the GDPR and the Turkish data protection law (KVKK), you can ask to access, correct or delete your data, or object to its use. Your leaderboard entry is kept until you ask us to delete it or the leaderboard is reset; deleting the game does not remove it. To delete it, write to <a href="mailto:studios@kertmen.com.tr">studios@kertmen.com.tr</a> with your leaderboard name and score. We reply within 30 days. You can also complain to the data protection authority in your country.</p>
         <h2>Children</h2>
         <p>We do not knowingly collect personal data from children under 13. If you believe your child has sent us data, write to us and we will delete it.</p>
         <h2>Changes and contact</h2>
-        <p>If this policy changes, we publish the new version here and update the date above. Data controller: Oğuzhan Kertmen, <a href="mailto:info@kertmen.com.tr">info@kertmen.com.tr</a>.</p>
+        <p>If this policy changes, we publish the new version here and update the date above. Data controller: Oğuzhan Kertmen, <a href="mailto:studios@kertmen.com.tr">studios@kertmen.com.tr</a>.</p>
       </article>
     </div>
   )

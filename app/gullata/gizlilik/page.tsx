@@ -43,11 +43,11 @@ export default function GullataPrivacyPageTr() {
         <h2>Hukuki dayanak</h2>
         <p>Sıralama verilerini oyunun bu özelliğini sana sunabilmek için, kişiselleştirilmiş reklam verilerini iznin gereken yerlerde iznine dayanarak, kötüye kullanımı önlemeye yönelik verileri meşru menfaat kapsamında işleriz.</p>
         <h2>Haklarını kullanma ve silme</h2>
-        <p>KVKK ve GDPR kapsamında verilerine erişmeyi, düzeltilmesini ya da silinmesini isteyebilir, işlenmesine itiraz edebilirsin. Sıralama kaydın sen silinmesini isteyene ya da sıralama sıfırlanana kadar saklanır; oyunu silmek bu kaydı kaldırmaz. Silmek için <a href="mailto:info@kertmen.com.tr">info@kertmen.com.tr</a> adresine sıralamadaki adını ve puanını yaz, en geç 30 gün içinde yanıtlarız. Bulunduğun ülkedeki veri koruma kurumuna şikâyet hakkın da vardır.</p>
+        <p>KVKK ve GDPR kapsamında verilerine erişmeyi, düzeltilmesini ya da silinmesini isteyebilir, işlenmesine itiraz edebilirsin. Sıralama kaydın sen silinmesini isteyene ya da sıralama sıfırlanana kadar saklanır; oyunu silmek bu kaydı kaldırmaz. Silmek için <a href="mailto:studios@kertmen.com.tr">studios@kertmen.com.tr</a> adresine sıralamadaki adını ve puanını yaz, en geç 30 gün içinde yanıtlarız. Bulunduğun ülkedeki veri koruma kurumuna şikâyet hakkın da vardır.</p>
         <h2>Çocuklar</h2>
         <p>13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız. Çocuğunun bize veri ilettiğini düşünüyorsan yaz, sileriz.</p>
         <h2>Değişiklikler ve iletişim</h2>
-        <p>Bu politika değişirse yeni hâlini bu sayfada yayımlar, üstteki tarihi güncelleriz. Veri sorumlusu: Oğuzhan Kertmen, <a href="mailto:info@kertmen.com.tr">info@kertmen.com.tr</a>.</p>
+        <p>Bu politika değişirse yeni hâlini bu sayfada yayımlar, üstteki tarihi güncelleriz. Veri sorumlusu: Oğuzhan Kertmen, <a href="mailto:studios@kertmen.com.tr">studios@kertmen.com.tr</a>.</p>
       </article>
     </div>
   )
