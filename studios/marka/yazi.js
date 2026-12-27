@@ -10,5 +10,9 @@ const MEN=row([['M',126,M(126,h,31,44,17,70),h],['E',76,E(76,h,20,37),h],['N',90
 const sh=34;const st=[['S',30,S(30,sh,6,12,13),sh],['T',29,T(29,sh,11.5,12.5,3),sh],['U',31,U(31,sh,10,22,12,3,1.5),sh],['D',31,D(31,sh,14,8,13,3),sh],['I',12,I(12,sh,3),sh],['O',33,Oo(33,sh,15)+pill(16.5,17,9.5,9.5),sh],['S',30,S(30,sh,6,12,13),sh]];
 const top=st.reduce((a,b)=>a+b[1],0),ST=row(st,2*h+G+16,(308-top)/6);
 const at=l=>l.map(o=>({...o,x:o.x+x}));
-g.YZ={ERT:at(ERT),MEN:at(MEN),ST:at(ST),h,G,W:x+308,x};
+// STUDIOS bordo bir şeridin üstünde durur: harfler küçülüp şeridin içine ortalanır
+const olc=(d,k)=>d.replace(/([A-Za-z])([^A-Za-z]*)/g,(m,c,a)=>{const n=(a.match(/-?[\d.]+/g)||[]).map(Number);return c+n.map((v,i)=>c==='A'&&i%7>1&&i%7<5?v:f(v*k)).join(' ')});
+const LEV={x,y:2*h+2*G,w:308,h:50},KS=.86,yy=LEV.y+(LEV.h-sh*KS)/2;
+const lev=`M9 0H${LEV.w-9}A9 9 0 0 1 ${LEV.w} 9V${LEV.h-9}A9 9 0 0 1 ${LEV.w-9} ${LEV.h}H9A9 9 0 0 1 0 ${LEV.h-9}V9A9 9 0 0 1 9 0Z`;
+g.YZ={ERT:at(ERT),MEN:at(MEN),LEV:[{x,y:LEV.y,d:lev}],ST:at(ST).map(o=>({...o,x:x+154+(o.x-x-154)*KS,y:yy,d:olc(o.d,KS)})),h,G,W:x+308,x};
 })(N_?module.exports:window);
