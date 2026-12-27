@@ -19,21 +19,21 @@ def head(title,desc,path,extra=''):
 JS='<script src="/assets/lang.js"></script>\n'
 MAIL='<a href="mailto:studios@kertmen.com.tr">studios@kertmen.com.tr</a>'
 top='<div class="top"><a class="name" href="/">Kertmen Studios</a><button class="lang" type="button">Türkçe</button></div>'
-hint='<div class="hint"><div class="wrap"><p>'+t('Press and hold to fly.','Basılı tut, uç.')+' <span class="count" aria-hidden="true"></span></p></div></div>'
-hint=hint.replace(' <span class="count" aria-hidden="true"></span>','<span class="eat"> '+t('Simits eaten:','Yenen simit:')+' <span class="count">0</span></span>')
+hint='<div class="hint"><div class="wrap"><p>'+t('Press and hold to fly.','Basılı tut, uçsun.')+' <span class="count" aria-hidden="true"></span></p></div></div>'
+hint=hint.replace(' <span class="count" aria-hidden="true"></span>','<span class="eat"> '+t('Simits eaten:','Mideye inen simit:')+' <span class="count">0</span></span>')
 def foot(game): 
     p=t('<a href="/gullata/privacy">Privacy policy</a>','<a href="/gullata/gizlilik">Gizlilik politikası</a>')
-    return '<footer><div class="wrap">'+(f'<p>{p}</p>' if game else '')+f'<p>{MAIL}</p><p class="soft">'+t('Made in Istanbul by <a href="https://kertmen.com.tr">Oğuzhan Kertmen</a>','İstanbul\'da <a href="https://kertmen.com.tr">Oğuzhan Kertmen</a> yapıyor')+'</p></div></footer>'
+    return '<footer><div class="wrap">'+(f'<p>{p}</p>' if game else '')+f'<p>{MAIL}</p><p class="soft">'+'<span lang="en">Made in Istanbul by <a href="https://kertmen.com.tr">Oğuzhan Kertmen</a></span></p></div></footer>'
 soon=t('Coming soon to the App Store','Yakında App Store\'da')
 home=head('Kertmen Studios','Small games from Istanbul. The first one, Gullata, is about a seagull who wants bread.','/',JS)+f'''<body>
 <header class="scene" tabindex="0" role="group" aria-label="Gullata">
 <div class="wrap over">{top}
-<h1 class="say">{t('Our first game is about a seagull who wants bread.','İlk oyunumuz, simit peşinde bir martı hakkında.')}</h1>
-<a class="go" href="/gullata">{t('Meet Gullata','Gullata\'yı tanı')}</a></div>
+<h1 class="say">{t('Our first game is about a seagull who wants bread.','İlk oyunumuzda bir martısın, aklın fikrin simitte.')}</h1>
+<a class="go" href="/gullata">{t('Meet Gullata','Gullata\'ya göz at')}</a></div>
 {hint}
 </header>
 <main><section><div class="wrap"><h2>{t('Games','Oyunlar')}</h2>
-<a class="game" href="/gullata"><img src="/assets/gullata/icon.png" alt="" width="96" height="96"><span><b>Gullata</b><span>{t('Fly along the Bosphorus and free your flock.','Boğaz boyunca uç, sürünü kurtar.')}</span><span class="soft">{soon}</span></span></a>
+<a class="game" href="/gullata"><img src="/assets/gullata/icon.png" alt="" width="96" height="96"><span><b>Gullata</b><span>{t('Fly along the Bosphorus and free your flock.','Boğaz\'da uç, arkadaşlarını kafesten kurtar.')}</span><span class="soft">{soon}</span></span></a>
 </div></section></main>
 {foot(False)}
 <script src="/assets/scene.js"></script>
@@ -48,19 +48,19 @@ game=head('Gullata','You are a seagull in Istanbul. You want bread. A one-touch 
 <header class="scene" tabindex="0" role="group" aria-label="Gullata">
 <div class="wrap over">{top}
 <h1 style="margin:0"><img class="logo" src="/assets/gullata/logo.png" alt="Gullata" width="120" height="73"></h1>
-<p class="lead">{t('You are a seagull in Istanbul. You want bread.','İstanbul\'da bir martısın. Derdin simit.')}</p>
+<p class="lead">{t('You are a seagull in Istanbul. You want bread.','İstanbul\'da bir martısın, tek derdin simit.')}</p>
 <span class="go" style="pointer-events:none">{soon}</span></div>
 {hint}
 </header>
 <main>
 <section><div class="wrap cols">
-<div><h2>{t('Free the flock','Sürünü kurtar')}</h2>{t('Captain Greedy has caged the gulls of Istanbul so he can keep every simit. Fly after him through five chapters and throw his simits back at him.','Kaptan Doymaz, bütün simitler ona kalsın diye İstanbul\'un martılarını kafese koydu. Beş bölüm boyunca peşinden uç, simitleri kafasına fırlat.','p')}</div>
-<div><h2>{t('Or just keep flying','Ya da hep uç')}</h2>{t('In endless flight the storm keeps getting stronger. Finish daily missions, hatch surprise eggs and climb the leaderboard.','Boğaz Turu\'nda lodos gittikçe sertleşir. Günlük görevleri bitir, sürpriz yumurtaları kır, sıralamada yüksel.','p')}</div>
-<div><h2>{t('One finger is enough','Tek parmak yeter')}</h2>{t('Hold to climb, let go to glide. The more simits you carry, the heavier you get. Free to play, in English and Turkish.','Basılı tut yüksel, bırak süzül. Taşıdığın her simit seni ağırlaştırır. Ücretsiz, Türkçe ve İngilizce.','p')}</div>
+<div><h2>{t('Free the flock','Martıları kurtar')}</h2>{t('Captain Greedy has caged the gulls of Istanbul so he can keep every simit. Fly after him through five chapters and throw his simits back at him.','Kaptan Doymaz simitleri kimseyle paylaşmak istemiyor, o yüzden şehrin bütün martılarını kafese tıkmış. Beş bölüm boyunca peşine düş, simitleri kafasına at.','p')}</div>
+<div><h2>{t('Or just keep flying','Canın sadece uçmak mı istiyor?')}</h2>{t('In endless flight the storm keeps getting stronger. Finish daily missions, hatch surprise eggs and climb the leaderboard.','Boğaz Turu\'nun sonu yok, sen uçtukça lodos azıyor. Günlük görevleri yap, sürpriz yumurtaları kır, sıralamada tırman.','p')}</div>
+<div><h2>{t('One finger is enough','Tek parmakla oynanıyor')}</h2>{t('Hold to climb, let go to glide. The more simits you carry, the heavier you get. Free to play, in English and Turkish.','Basılı tutunca yükseliyorsun, bırakınca süzülüyorsun. Yalnız dikkat et, simit topladıkça ağırlaşıyorsun. Oyun ücretsiz, hem Türkçe hem İngilizce.','p')}</div>
 </div></section>
 <div class="shots" tabindex="0" role="region" aria-label="Screenshots">{shots}</div>
 <section></section>
-<section class="flockbox"><div class="wrap"><h2>{t('The gulls waiting for you','Seni bekleyen martılar')}</h2><ul class="flock">{flock}</ul></div></section>
+<section class="flockbox"><div class="wrap"><h2>{t('The gulls waiting for you','Martılar seni bekliyor')}</h2><ul class="flock">{flock}</ul></div></section>
 </main>
 {foot(True)}
 <script src="/assets/scene.js"></script>
