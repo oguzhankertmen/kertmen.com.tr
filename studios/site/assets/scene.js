@@ -6,7 +6,7 @@ var B=window.ART||null,names=['0_sky_sunset','1_far_day','2_bridge_day','3_near_
 for(var f=0;f<3;f++)for(var w=0;w<3;w++)names.push('gull_fat'+f+'_wing'+w);
 var W=0,H=0,S=3,sea=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var x=0,y=0,v=0,held=false,played=false,eaten=0,px=0,t=0,last=0,on=true,food=[],next=60,pop=0;
-var count=document.querySelector('.count');
+var count=box.querySelector('.count');
 function size(){var r=box.getBoundingClientRect();S=Math.max(2,Math.round(r.height/250));W=Math.ceil(r.width/S);H=Math.ceil(r.height/S);
  c.width=W;c.height=H;c.style.width=W*S+'px';c.style.height=H*S+'px';sea=Math.floor(H*.78);x=Math.floor(W<200?W*.24:W*.52);if(!y)y=sea-70;draw()}
 function tile(i,off,yy){var w=i.width;off=((off%w)+w)%w;for(var a=-Math.floor(off);a<W;a+=w)g.drawImage(i,a,yy)}

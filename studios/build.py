@@ -11,31 +11,42 @@ def head(title,desc,path,extra=''):
 <link rel="canonical" href="https://studios.kertmen.com.tr{path}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://studios.kertmen.com.tr/assets/gullata/icon.png">
-<link rel="icon" href="/favicon.png">
+<meta property="og:image" content="https://studios.kertmen.com.tr/assets/og.png">
+<meta name="theme-color" content="#2f6690">
+<link rel="icon" href="/assets/simge.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preload" href="/assets/kertmen.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 {extra}</head>
 '''
 JS='<script src="/assets/lang.js"></script>\n'
 MAIL='<a href="mailto:studios@kertmen.com.tr">studios@kertmen.com.tr</a>'
-top='<div class="top"><a class="name" href="/">Kertmen Studios</a><button class="lang" type="button">Türkçe</button></div>'
+LOGO='<img src="/assets/kertmen-logo.svg" alt="Kertmen Studios" width="530" height="372">'
+top='<div class="top"><a class="marka" href="/">'+LOGO+'</a><button class="lang" type="button">Türkçe</button></div>'
 hint='<div class="hint"><div class="wrap"><p>'+t('Press and hold to fly.','Basılı tut, uçsun.')+' <span class="count" aria-hidden="true"></span></p></div></div>'
 hint=hint.replace(' <span class="count" aria-hidden="true"></span>','<span class="eat"> '+t('Simits eaten:','Mideye inen simit:')+' <span class="count">0</span></span>')
 def foot(game): 
     p=t('<a href="/gullata/privacy">Privacy policy</a>','<a href="/gullata/gizlilik">Gizlilik politikası</a>')
-    return '<footer><div class="wrap">'+(f'<p>{p}</p>' if game else '')+f'<p>{MAIL}</p><p class="soft">'+'<span lang="en">Made in Istanbul by <a href="https://kertmen.com.tr">Oğuzhan Kertmen</a></span></p></div></footer>'
+    return '<footer><div class="wrap alt"><a class="marka" href="/">'+LOGO+'</a><div>'+(f'<p>{p}</p>' if game else '')+f'<p>{MAIL}</p><p class="soft">'+'<span lang="en">Made in Istanbul by <a href="https://kertmen.com.tr">Oğuzhan Kertmen</a></span></p></div></div></footer>'
 soon=t('Coming soon to the App Store','Yakında App Store\'da')
 home=head('Kertmen Studios','Small games from Istanbul. The first one, Gullata, is about a seagull who wants bread.','/',JS)+f'''<body>
-<header class="scene" tabindex="0" role="group" aria-label="Gullata">
-<div class="wrap over">{top}
-<h1 class="say">{t('Our first game is about a seagull who wants bread.','İlk oyunumuzda bir martısın, aklın fikrin simitte.')}</h1>
+<header class="kapi">
+<h1 class="gizli">Kertmen Studios</h1>
+<div class="wrap over"><div class="top"><span></span><button class="lang" type="button">Türkçe</button></div></div>
+<div class="alti"><button class="at" type="button">{t('Toss a simit','Simit at')}</button>
+<p class="eat">{t('Simits eaten:','Mideye inen simit:')} <span class="count">0</span></p></div>
+</header>
+<main>
+<div class="scene" tabindex="0" role="group" aria-label="Gullata">
+<div class="wrap over">
+<h2 class="say">{t('Our first game is about a seagull who wants bread.','İlk oyunumuzda bir martısın, aklın fikrin simitte.')}</h2>
 <a class="go" href="/gullata">{t('Meet Gullata','Gullata\'ya göz at')}</a></div>
 {hint}
-</header>
-<main><section><div class="wrap"><h2>{t('Games','Oyunlar')}</h2>
-<a class="game" href="/gullata"><img src="/assets/gullata/icon.png" alt="" width="96" height="96"><span><b>Gullata</b><span>{t('Fly along the Bosphorus and free your flock.','Boğaz\'da uç, arkadaşlarını kafesten kurtar.')}</span><span class="soft">{soon}</span></span></a>
-</div></section></main>
+</div>
+</main>
 {foot(False)}
+<script src="/assets/kertmen.js"></script>
 <script src="/assets/scene.js"></script>
 </body>
 </html>
@@ -70,6 +81,6 @@ game=head('Gullata','You are a seagull in Istanbul. You want bread. A one-touch 
 open('site/index.html','w').write(home); open('site/gullata/index.html','w').write(game)
 for d,l,title,desc in (('privacy','en','Gullata Privacy Policy','What data Gullata uses and why.'),('gizlilik','tr','Gullata Gizlilik Politikası','Gullata hangi verileri neden kullanıyor.')):
     b=open('content/%s.html'%d).read().replace('info@kertmen.com.tr','studios@kertmen.com.tr')
-    open(f'site/gullata/{d}/index.html','w').write(head(title,desc,'/gullata/'+d).replace('<html lang="en">',f'<html lang="{l}">')+f'<body class="doc">\n<main>\n<a class="name" href="/gullata">Gullata</a>\n{b}\n</main>\n</body>\n</html>\n')
+    open(f'site/gullata/{d}/index.html','w').write(head(title,desc,'/gullata/'+d).replace('<html lang="en">',f'<html lang="{l}">')+f'<body class="doc">\n<main>\n<a class="marka" href="/"><img src="/assets/kertmen-logo-koyu.svg" alt="Kertmen Studios" width="530" height="372"></a>\n{b}\n</main>\n</body>\n</html>\n')
 open('site/app-ads.txt','w').write('google.com, pub-3779307950903517, DIRECT, f08c47fec0942fa0\n')
-open('site/404.html','w').write(head('Kertmen Studios','','/404',JS)+f'<body><main class="wrap" style="padding-top:20px">{top}<h1 class="say">'+t('This page flew away.','Bu sayfa uçup gitmiş.')+'</h1><a class="go" href="/">'+t('Back to the games','Oyunlara dön')+'</a></main></body></html>')
+open('site/404.html','w').write(head('Kertmen Studios','','/404',JS)+f'<body class="kayip"><main class="wrap">{top}<h1 class="say">'+t('This page flew away.','Bu sayfa uçup gitmiş.')+'</h1><a class="go" href="/">'+t('Back to the games','Oyunlara dön')+'</a></main></body></html>')
