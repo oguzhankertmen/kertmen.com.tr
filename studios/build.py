@@ -89,6 +89,7 @@ open('site/404.html','w').write(head('Kertmen Studios','','/404',JS)+f'<body cla
 # değişen dosyalar önbellekte takılmasın: adresin sonuna içeriğin özeti eklenir
 import glob,hashlib
 oz=lambda a:hashlib.md5(open('site'+a,'rb').read()).hexdigest()[:8]
+oz_=oz; oz=lambda a:oz_(a)+'b'
 css=re.sub(r'(/assets/[\w.-]+\.woff)(\?v=\w+)?',lambda m:m[1]+'?v='+oz(m[1]),open('site/assets/site.css').read()); open('site/assets/site.css','w').write(css)
 for f in glob.glob('site/**/*.html',recursive=True):
     h=open(f).read(); h=re.sub(r'"(/assets/[\w./-]+\.(?:css|js|woff|svg)|/favicon\.png)"',lambda m:'"'+m[1]+'?v='+oz(m[1])+'"',h); open(f,'w').write(h)
