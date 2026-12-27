@@ -12,7 +12,7 @@ def head(title,desc,path,extra=''):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://studios.kertmen.com.tr/assets/og.png">
-<meta name="theme-color" content="#2f6690">
+<meta name="theme-color" content="#4fbff0">
 <link rel="icon" href="/assets/simge.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -23,12 +23,13 @@ def head(title,desc,path,extra=''):
 JS='<script src="/assets/lang.js"></script>\n'
 MAIL='<a href="mailto:studios@kertmen.com.tr">studios@kertmen.com.tr</a>'
 LOGO='<img src="/assets/kertmen-logo.svg" alt="Kertmen Studios" width="530" height="372">'
-top='<div class="top"><a class="marka" href="/">'+LOGO+'</a><button class="lang" type="button">Türkçe</button></div>'
+LOGO2=LOGO.replace('kertmen-logo','kertmen-logo-mavi')
+top='<div class="top"><a class="marka" href="/">'+LOGO2+'</a><button class="lang" type="button">Türkçe</button></div>'
 hint='<div class="hint"><div class="wrap"><p>'+t('Press and hold to fly.','Basılı tut, uçsun.')+' <span class="count" aria-hidden="true"></span></p></div></div>'
 hint=hint.replace(' <span class="count" aria-hidden="true"></span>','<span class="eat"> '+t('Simits eaten:','Mideye inen simit:')+' <span class="count">0</span></span>')
 def foot(game): 
     p=t('<a href="/gullata/privacy">Privacy policy</a>','<a href="/gullata/gizlilik">Gizlilik politikası</a>')
-    return '<footer><div class="wrap alt"><a class="marka" href="/">'+LOGO+'</a><div>'+(f'<p>{p}</p>' if game else '')+f'<p>{MAIL}</p><p class="soft">'+'<span lang="en">Made in Istanbul by <a href="https://kertmen.com.tr">Oğuzhan Kertmen</a></span></p></div></div></footer>'
+    return '<footer><div class="wrap alt"><a class="marka" href="/">'+LOGO2+'</a><div>'+(f'<p>{p}</p>' if game else '')+f'<p>{MAIL}</p><p class="soft">'+'<span lang="en">Made in Istanbul by <a href="https://kertmen.com.tr">Oğuzhan Kertmen</a></span></p></div></div></footer>'
 soon=t('Coming soon to the App Store','Yakında App Store\'da')
 home=head('Kertmen Studios','Small games from Istanbul. The first one, Gullata, is about a seagull who wants bread.','/',JS)+f'''<body>
 <header class="kapi">
@@ -83,7 +84,7 @@ for d,l,title,desc in (('privacy','en','Gullata Privacy Policy','What data Gulla
     b=open('content/%s.html'%d).read().replace('info@kertmen.com.tr','studios@kertmen.com.tr')
     open(f'site/gullata/{d}/index.html','w').write(head(title,desc,'/gullata/'+d).replace('<html lang="en">',f'<html lang="{l}">')+f'<body class="doc">\n<main>\n<a class="marka" href="/"><img src="/assets/kertmen-logo-koyu.svg" alt="Kertmen Studios" width="530" height="372"></a>\n{b}\n</main>\n</body>\n</html>\n')
 open('site/app-ads.txt','w').write('google.com, pub-3779307950903517, DIRECT, f08c47fec0942fa0\n')
-open('site/404.html','w').write(head('Kertmen Studios','','/404',JS)+f'<body class="kayip"><main class="wrap">{top}<h1 class="say">'+t('This page flew away.','Bu sayfa uçup gitmiş.')+'</h1><a class="go" href="/">'+t('Back to the games','Oyunlara dön')+'</a></main></body></html>')
+open('site/404.html','w').write(head('Kertmen Studios','','/404',JS)+f'<body class="kayip"><main class="wrap">{top.replace("logo-mavi","logo")}<h1 class="say">'+t('This page flew away.','Bu sayfa uçup gitmiş.')+'</h1><a class="go" href="/">'+t('Back to the games','Oyunlara dön')+'</a></main></body></html>')
 
 # değişen dosyalar önbellekte takılmasın: adresin sonuna içeriğin özeti eklenir
 import glob,hashlib
